@@ -1,0 +1,139 @@
+import { useEffect } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
+import { useCategories } from '../../hooks/useCategories'
+import { useSuppliers } from '../../hooks/useSuppliers'
+import { useCreateProduct, useProduct, useUpdateProduct } from '../../hooks/useProducts'
+import { Input } from '../../components/Input'
+import { Select } from '../../components/Select'
+import { Button } from '../../components/Button'
+
+const schema = z.object({
+  name: z.string().min(1, 'Name is required'),
+  sku: z.string().min(1, 'SKU is required'),
+  unit: z.string().min(1, 'Unit is required'),
+  category_id: z.string().optional(),
+  supplier_id: z.string().optional(),
+  cost_price: z.number().min(0, 'Must be 0 or more'),
+  sale_price: z.number().min(0, 'Must be 0 or more'),
+  stock_quantity: z.number().min(0, 'Must be 0 or more'),
+  min_stock: z.number().min(0, 'Must be 0 or more'),
+})
+
+type FormValues = z.infer<typeof schema>
+
+export function ProductFormPage() {
+  const { id } = useParams()
+  const isEdit = !!id
+  const navigate = useNavigate()
+
+  const { data: product } = useProduct(id ?? '')
+  const { data: categories = [] } = useCategories()
+  const { data: suppliers = [] } = useSuppliers()
+  const createProduct = useCreateProduct()
+  const updateProduct = useUpdateProduct()
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm<FormValues>({ resolver: zodResolver(schema) })
+
+  useEffect(() => {
+    if (product) {
+      reset({
+        name: product.name,
+        sku: product.sku,
+        unit: product.unit,
+        category_id: product.category_id ?? '',
+        supplier_id: product.supplier_id ?? '',
+        cost_price: product.cost_price,
+        sale_price: product.sale_price,
+        stock_quantity: product.stock_quantity,
+        min_stock: product.min_stock,
+      })
+    }
+  }, [product, reset])
+
+  const onSubmit = async (values: FormValues) => {
+    const payload = {
+      ...values,
+      category_id: values.category_id || null,
+      supplier_id: values.supplier_id || null,
+    }
+    if (isEdit && id) {
+      await updateProduct.mutateAsync({ id, ...payload })
+    } else {
+      await createProduct.mutateAsync(payload)
+    }
+    navigate('/products')
+  }
+
+  return (
+    <div className="p-6 max-w-lg">
+      <h2 className="text-xl font-semibold text-gray-900 mb-6">{isEdit ? 'Edit Product' : 'New Product'}</h2>
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <Input label="Name" error={errors.name?.message} {...register('name')} />
+        <Input label="SKU" error={errors.sku?.message} {...register('sku')} />
+        <Input label="Unit (e.g. kg, unit, box)" error={errors.unit?.message} {...register('unit')} />
+        <Select
+          label="Category"
+          placeholder="— Select category —"
+          options={categories.map((c) => ({ value: c.id, label: c.name }))}
+          error={errors.category_id?.message}
+          {...register('category_id')}
+        />
+        <Select
+          label="Supplier"
+          placeholder="— Select supplier —"
+          options={suppliers.map((s) => ({ value: s.id, label: s.name }))}
+          error={errors.supplier_id?.message}
+          {...register('supplier_id')}
+        />
+        <div className="grid grid-cols-2 gap-3">
+          <Input
+            label="Cost Price ($)"
+            type="number"
+            step="0.01"
+            error={errors.cost_price?.message}
+            {...register('cost_price', { valueAsNumber: true })}
+          />
+          <Input
+            label="Sale Price ($)"
+            type="number"
+            step="0.01"
+            error={errors.sale_price?.message}
+            {...register('sale_price', { valueAsNumber: true })}
+          />
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <Input
+            label="Stock Quantity"
+            type="number"
+            step="0.01"
+            error={errors.stock_quantity?.message}
+            {...register('stock_quantity', { valueAsNumber: true })}
+          />
+          <Input
+            label="Min Stock (alert threshold)"
+            type="number"
+            step="0.01"
+            error={errors.min_stock?.message}
+            {...register('min_stock', { valueAsNumber: true })}
+          />
+        </div>
+        <div className="flex gap-3 pt-2">
+          <Button type="submit" disabled={isSubmitting}>
+            {isSubmitting ? 'Saving…' : isEdit ? 'Save Changes' : 'Create Product'}
+          </Button>
+          <Button type="button" variant="secondary" onClick={() => navigate('/products')}>
+            Cancel
+          </Button>
+        </div>
+      </form>
+    </div>
+  )
+}
