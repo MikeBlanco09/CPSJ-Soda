@@ -23,6 +23,7 @@ export const router = createBrowserRouter([
       { path: 'products/:id/edit', element: <ProductFormPage /> },
       { path: 'suppliers', element: <SuppliersPage /> },
       { path: 'suppliers/new', element: <SupplierFormPage /> },
+      { path: 'suppliers/:id/edit', element: <SupplierFormPage /> },
       { path: 'orders', element: <PurchaseOrdersPage /> },
       { path: 'orders/new', element: <PurchaseOrderFormPage /> },
       { path: 'orders/:id', element: <PurchaseOrderDetailPage /> },
