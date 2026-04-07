@@ -10,9 +10,15 @@ import { Input } from '../../components/Input'
 import { Select } from '../../components/Select'
 import { Button } from '../../components/Button'
 
+// Generates a unique SKU like "PRD-A3K9XZ"
+const generateSku = () => {
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
+  const random = Array.from({ length: 6 }, () => chars[Math.floor(Math.random() * chars.length)]).join('')
+  return `PRD-${random}`
+}
+
 const schema = z.object({
   name: z.string().min(1, 'El nombre es requerido'),
-  sku: z.string().min(1, 'El SKU es requerido'),
   unit: z.string().min(1, 'La unidad es requerida'),
   category_id: z.string().optional(),
   supplier_id: z.string().optional(),
@@ -46,7 +52,6 @@ export function ProductFormPage() {
     if (product) {
       reset({
         name: product.name,
-        sku: product.sku,
         unit: product.unit,
         category_id: product.category_id ?? '',
         supplier_id: product.supplier_id ?? '',
@@ -65,9 +70,10 @@ export function ProductFormPage() {
       supplier_id: values.supplier_id || null,
     }
     if (isEdit && id) {
-      await updateProduct.mutateAsync({ id, ...payload })
+      // Keep the existing SKU when editing
+      await updateProduct.mutateAsync({ id, sku: product!.sku, ...payload })
     } else {
-      await createProduct.mutateAsync(payload)
+      await createProduct.mutateAsync({ sku: generateSku(), ...payload })
     }
     navigate('/products')
   }
@@ -79,7 +85,6 @@ export function ProductFormPage() {
       </h2>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <Input label="Nombre" error={errors.name?.message} {...register('name')} />
-        <Input label="SKU" error={errors.sku?.message} {...register('sku')} />
         <Input label="Unidad (ej. kg, unidad, caja)" error={errors.unit?.message} {...register('unit')} />
         <Select
           label="Categoría"
