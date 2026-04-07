@@ -1,7 +1,9 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useDeleteProduct, useProducts } from '../../hooks/useProducts'
 import { Badge } from '../../components/Badge'
 import { Button } from '../../components/Button'
+import { ConfirmDialog } from '../../components/ConfirmDialog'
 import { Table } from '../../components/Table'
 
 export function ProductsPage() {
@@ -9,9 +11,12 @@ export function ProductsPage() {
   const deleteProduct = useDeleteProduct()
   const lowStock = products.filter((p) => p.stock_quantity <= p.min_stock)
 
-  const handleDelete = (id: string, name: string) => {
-    if (!window.confirm(`¿Eliminar "${name}"? Esta acción no se puede deshacer.`)) return
-    deleteProduct.mutate(id)
+  const [pendingDelete, setPendingDelete] = useState<{ id: string; name: string } | null>(null)
+
+  const handleConfirmDelete = () => {
+    if (!pendingDelete) return
+    deleteProduct.mutate(pendingDelete.id)
+    setPendingDelete(null)
   }
 
   return (
@@ -73,7 +78,7 @@ export function ProductsPage() {
                     Editar
                   </Link>
                   <button
-                    onClick={() => handleDelete(p.id, p.name)}
+                    onClick={() => setPendingDelete({ id: p.id, name: p.name })}
                     disabled={deleteProduct.isPending}
                     className="inline-flex items-center gap-1.5 rounded-md bg-red-600 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-red-500 transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   >
@@ -89,6 +94,14 @@ export function ProductsPage() {
           ))}
         </Table>
       )}
+
+      <ConfirmDialog
+        open={!!pendingDelete}
+        title="Eliminar producto"
+        message={`¿Eliminar "${pendingDelete?.name}"? Esta acción no se puede deshacer.`}
+        onConfirm={handleConfirmDelete}
+        onCancel={() => setPendingDelete(null)}
+      />
     </div>
   )
 }

@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useDeleteSale, useSales } from '../../hooks/useSales'
 import { Button } from '../../components/Button'
+import { ConfirmDialog } from '../../components/ConfirmDialog'
 import { Table } from '../../components/Table'
 import type { SaleStatus } from '../../types'
 
@@ -14,10 +16,12 @@ export function SalesPage() {
   const { data: sales = [], isLoading } = useSales()
   const deleteSale = useDeleteSale()
 
-  const handleDelete = (id: string, customerName: string | null) => {
-    const label = customerName ? `"${customerName}"` : 'esta venta'
-    if (!window.confirm(`¿Eliminar ${label}? Esta acción no se puede deshacer.`)) return
-    deleteSale.mutate(id)
+  const [pendingDelete, setPendingDelete] = useState<{ id: string; label: string } | null>(null)
+
+  const handleConfirmDelete = () => {
+    if (!pendingDelete) return
+    deleteSale.mutate(pendingDelete.id)
+    setPendingDelete(null)
   }
 
   return (
@@ -66,7 +70,7 @@ export function SalesPage() {
                     Editar
                   </Link>
                   <button
-                    onClick={() => handleDelete(s.id, s.customer_name)}
+                    onClick={() => setPendingDelete({ id: s.id, label: s.customer_name ? `"${s.customer_name}"` : 'esta venta' })}
                     disabled={deleteSale.isPending}
                     className="inline-flex items-center gap-1.5 rounded-md bg-red-600 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-red-500 transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   >
@@ -82,6 +86,14 @@ export function SalesPage() {
           ))}
         </Table>
       )}
+
+      <ConfirmDialog
+        open={!!pendingDelete}
+        title="Eliminar venta"
+        message={`¿Eliminar ${pendingDelete?.label}? Esta acción no se puede deshacer.`}
+        onConfirm={handleConfirmDelete}
+        onCancel={() => setPendingDelete(null)}
+      />
     </div>
   )
 }
