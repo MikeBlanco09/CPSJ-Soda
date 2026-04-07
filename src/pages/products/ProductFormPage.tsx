@@ -102,14 +102,14 @@ export function ProductFormPage() {
         />
         <div className="grid grid-cols-2 gap-3">
           <Input
-            label="Precio de Costo ($)"
+            label="Precio de Costo (₡)"
             type="number"
             step="0.01"
             error={errors.cost_price?.message}
             {...register('cost_price', { valueAsNumber: true })}
           />
           <Input
-            label="Precio de Venta ($)"
+            label="Precio de Venta (₡)"
             type="number"
             step="0.01"
             error={errors.sale_price?.message}

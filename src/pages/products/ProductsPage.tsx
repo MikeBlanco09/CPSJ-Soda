@@ -54,8 +54,8 @@ export function ProductsPage() {
               <td className="px-4 py-3 font-medium text-white">{p.name}</td>
               <td className="px-4 py-3 text-zinc-500 font-mono text-xs">{p.sku}</td>
               <td className="px-4 py-3 text-zinc-400">{p.unit}</td>
-              <td className="px-4 py-3 text-zinc-400">${Number(p.cost_price).toFixed(2)}</td>
-              <td className="px-4 py-3 text-zinc-400">${Number(p.sale_price).toFixed(2)}</td>
+              <td className="px-4 py-3 text-zinc-400">₡{Number(p.cost_price).toFixed(2)}</td>
+              <td className="px-4 py-3 text-zinc-400">₡{Number(p.sale_price).toFixed(2)}</td>
               <td className="px-4 py-3 text-white font-medium">{p.stock_quantity}</td>
               <td className="px-4 py-3 text-zinc-500">{p.min_stock}</td>
               <td className="px-4 py-3">
