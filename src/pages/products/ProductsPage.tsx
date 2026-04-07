@@ -11,18 +11,18 @@ export function ProductsPage() {
   return (
     <div className="p-6 space-y-5">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-semibold text-gray-900">Products</h2>
+        <h2 className="text-xl font-semibold text-white">Products</h2>
         <Link to="/products/new">
           <Button>+ New Product</Button>
         </Link>
       </div>
 
       {lowStock.length > 0 && (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3">
-          <p className="text-sm font-medium text-red-700 mb-1">Low stock alert</p>
+        <div className="rounded-lg border border-blue-900 bg-blue-950/40 px-4 py-3">
+          <p className="text-sm font-medium text-blue-300 mb-1">Low stock alert</p>
           <div className="flex flex-wrap gap-1.5">
             {lowStock.map((p) => (
-              <span key={p.id} className="inline-flex items-center gap-1 rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-medium text-red-700">
+              <span key={p.id} className="inline-flex items-center gap-1 rounded-full bg-blue-900/50 px-2.5 py-0.5 text-xs font-medium text-blue-300 ring-1 ring-blue-800">
                 ⚠ {p.name} ({p.stock_quantity} {p.unit})
               </span>
             ))}
@@ -31,7 +31,7 @@ export function ProductsPage() {
       )}
 
       {isLoading ? (
-        <p className="text-sm text-gray-400">Loading…</p>
+        <p className="text-sm text-zinc-500">Loading…</p>
       ) : (
         <Table
           headers={['Name', 'SKU', 'Unit', 'Cost Price', 'Sale Price', 'Stock', 'Min Stock', 'Status', '']}
@@ -39,14 +39,14 @@ export function ProductsPage() {
           empty="No products yet. Add your first product."
         >
           {products.map((p) => (
-            <tr key={p.id} className="hover:bg-gray-50">
-              <td className="px-4 py-3 font-medium text-gray-900">{p.name}</td>
-              <td className="px-4 py-3 text-gray-500 font-mono text-xs">{p.sku}</td>
-              <td className="px-4 py-3 text-gray-500">{p.unit}</td>
-              <td className="px-4 py-3 text-gray-500">${Number(p.cost_price).toFixed(2)}</td>
-              <td className="px-4 py-3 text-gray-500">${Number(p.sale_price).toFixed(2)}</td>
-              <td className="px-4 py-3 text-gray-900 font-medium">{p.stock_quantity}</td>
-              <td className="px-4 py-3 text-gray-500">{p.min_stock}</td>
+            <tr key={p.id} className="hover:bg-zinc-900/50 transition-colors">
+              <td className="px-4 py-3 font-medium text-white">{p.name}</td>
+              <td className="px-4 py-3 text-zinc-500 font-mono text-xs">{p.sku}</td>
+              <td className="px-4 py-3 text-zinc-400">{p.unit}</td>
+              <td className="px-4 py-3 text-zinc-400">${Number(p.cost_price).toFixed(2)}</td>
+              <td className="px-4 py-3 text-zinc-400">${Number(p.sale_price).toFixed(2)}</td>
+              <td className="px-4 py-3 text-white font-medium">{p.stock_quantity}</td>
+              <td className="px-4 py-3 text-zinc-500">{p.min_stock}</td>
               <td className="px-4 py-3">
                 {p.stock_quantity <= p.min_stock ? (
                   <Badge color="red">Low stock</Badge>
@@ -55,7 +55,7 @@ export function ProductsPage() {
                 )}
               </td>
               <td className="px-4 py-3">
-                <Link to={`/products/${p.id}/edit`} className="text-xs text-blue-600 hover:underline">
+                <Link to={`/products/${p.id}/edit`} className="text-xs text-blue-400 hover:text-blue-300 hover:underline">
                   Edit
                 </Link>
               </td>

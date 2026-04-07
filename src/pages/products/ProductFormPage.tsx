@@ -74,7 +74,7 @@ export function ProductFormPage() {
 
   return (
     <div className="p-6 max-w-lg">
-      <h2 className="text-xl font-semibold text-gray-900 mb-6">{isEdit ? 'Edit Product' : 'New Product'}</h2>
+      <h2 className="text-xl font-semibold text-white mb-6">{isEdit ? 'Edit Product' : 'New Product'}</h2>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <Input label="Name" error={errors.name?.message} {...register('name')} />
         <Input label="SKU" error={errors.sku?.message} {...register('sku')} />

@@ -25,8 +25,8 @@ export function PurchaseOrderDetailPage() {
   const { data: suppliers = [] } = useSuppliers()
   const advance = useAdvanceOrderStatus()
 
-  if (isLoading) return <p className="p-6 text-sm text-gray-400">Loading…</p>
-  if (!order) return <p className="p-6 text-sm text-red-500">Order not found.</p>
+  if (isLoading) return <p className="p-6 text-sm text-zinc-500">Loading…</p>
+  if (!order) return <p className="p-6 text-sm text-blue-400">Order not found.</p>
 
   const supplier = suppliers.find((s) => s.id === order.supplier_id)
   const total = order.order_items.reduce((sum, it) => sum + it.quantity * it.unit_price, 0)
@@ -40,8 +40,8 @@ export function PurchaseOrderDetailPage() {
     <div className="p-6 space-y-5 max-w-2xl">
       <div className="flex items-start justify-between">
         <div>
-          <h2 className="text-xl font-semibold text-gray-900">Purchase Order</h2>
-          <p className="text-sm text-gray-400 mt-0.5">{new Date(order.created_at).toLocaleString()}</p>
+          <h2 className="text-xl font-semibold text-white">Purchase Order</h2>
+          <p className="text-sm text-zinc-500 mt-0.5">{new Date(order.created_at).toLocaleString()}</p>
         </div>
         <div className="flex items-center gap-3">
           <Badge color={statusColor[order.status]}>{order.status}</Badge>
@@ -56,13 +56,13 @@ export function PurchaseOrderDetailPage() {
         </div>
       </div>
 
-      <div className="rounded-lg border border-gray-200 bg-white p-4 text-sm space-y-1">
-        <p><span className="text-gray-500">Supplier:</span> <span className="font-medium">{supplier?.name ?? '—'}</span></p>
-        {order.notes && <p><span className="text-gray-500">Notes:</span> {order.notes}</p>}
+      <div className="rounded-lg border border-zinc-800 bg-zinc-900 p-4 text-sm space-y-1">
+        <p><span className="text-zinc-500">Supplier:</span> <span className="font-medium text-white">{supplier?.name ?? '—'}</span></p>
+        {order.notes && <p><span className="text-zinc-500">Notes:</span> <span className="text-zinc-300">{order.notes}</span></p>}
       </div>
 
       {order.status === 'received' && (
-        <div className="rounded-lg border border-green-200 bg-green-50 px-4 py-2 text-sm text-green-700">
+        <div className="rounded-lg border border-blue-900 bg-blue-950/40 px-4 py-2 text-sm text-blue-300">
           Stock has been updated for all items in this order.
         </div>
       )}
@@ -73,17 +73,17 @@ export function PurchaseOrderDetailPage() {
         empty="No items."
       >
         {order.order_items.map((it) => (
-          <tr key={it.id}>
-            <td className="px-4 py-3 font-medium text-gray-900">{it.products?.name ?? '—'}</td>
-            <td className="px-4 py-3 text-gray-500">{it.products?.unit ?? '—'}</td>
-            <td className="px-4 py-3 text-gray-700">{it.quantity}</td>
-            <td className="px-4 py-3 text-gray-700">${Number(it.unit_price).toFixed(2)}</td>
-            <td className="px-4 py-3 text-gray-700">${(it.quantity * it.unit_price).toFixed(2)}</td>
+          <tr key={it.id} className="hover:bg-zinc-900/50 transition-colors">
+            <td className="px-4 py-3 font-medium text-white">{it.products?.name ?? '—'}</td>
+            <td className="px-4 py-3 text-zinc-500">{it.products?.unit ?? '—'}</td>
+            <td className="px-4 py-3 text-zinc-300">{it.quantity}</td>
+            <td className="px-4 py-3 text-zinc-300">${Number(it.unit_price).toFixed(2)}</td>
+            <td className="px-4 py-3 text-zinc-300">${(it.quantity * it.unit_price).toFixed(2)}</td>
           </tr>
         ))}
       </Table>
 
-      <div className="text-right text-sm font-semibold text-gray-900">
+      <div className="text-right text-sm font-semibold text-white">
         Total: ${total.toFixed(2)}
       </div>
     </div>

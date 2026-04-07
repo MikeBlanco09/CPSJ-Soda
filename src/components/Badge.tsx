@@ -6,11 +6,11 @@ interface BadgeProps {
 }
 
 const colorClass: Record<Color, string> = {
-  gray: 'bg-gray-100 text-gray-700',
-  blue: 'bg-blue-100 text-blue-700',
-  green: 'bg-green-100 text-green-700',
-  yellow: 'bg-yellow-100 text-yellow-700',
-  red: 'bg-red-100 text-red-700',
+  gray: 'bg-zinc-800 text-zinc-300',
+  blue: 'bg-blue-900/60 text-blue-300',
+  green: 'bg-blue-800/40 text-blue-200',
+  yellow: 'bg-zinc-700 text-zinc-200',
+  red: 'bg-blue-950 text-blue-300 ring-1 ring-blue-700',
 }
 
 export function Badge({ color = 'gray', children }: BadgeProps) {

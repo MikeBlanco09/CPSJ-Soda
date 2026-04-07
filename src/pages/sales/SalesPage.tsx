@@ -9,14 +9,14 @@ export function SalesPage() {
   return (
     <div className="p-6 space-y-5">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-semibold text-gray-900">Sales</h2>
+        <h2 className="text-xl font-semibold text-white">Sales</h2>
         <Link to="/sales/new">
           <Button>+ New Sale</Button>
         </Link>
       </div>
 
       {isLoading ? (
-        <p className="text-sm text-gray-400">Loading…</p>
+        <p className="text-sm text-zinc-500">Loading…</p>
       ) : (
         <Table
           headers={['Date', 'Customer', 'Status', '']}
@@ -24,12 +24,12 @@ export function SalesPage() {
           empty="No sales yet."
         >
           {sales.map((s) => (
-            <tr key={s.id} className="hover:bg-gray-50">
-              <td className="px-4 py-3 text-gray-500 text-xs">{new Date(s.created_at).toLocaleDateString()}</td>
-              <td className="px-4 py-3 font-medium text-gray-900">{s.customer_name ?? '(no name)'}</td>
-              <td className="px-4 py-3 text-gray-500">{s.status}</td>
+            <tr key={s.id} className="hover:bg-zinc-900/50 transition-colors">
+              <td className="px-4 py-3 text-zinc-500 text-xs">{new Date(s.created_at).toLocaleDateString()}</td>
+              <td className="px-4 py-3 font-medium text-white">{s.customer_name ?? '(no name)'}</td>
+              <td className="px-4 py-3 text-zinc-400">{s.status}</td>
               <td className="px-4 py-3">
-                <Link to={`/sales/${s.id}`} className="text-xs text-blue-600 hover:underline">
+                <Link to={`/sales/${s.id}`} className="text-xs text-blue-400 hover:text-blue-300 hover:underline">
                   View / Print
                 </Link>
               </td>

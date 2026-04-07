@@ -10,12 +10,20 @@
   }
 
   body {
-    background: white;
+    background: white !important;
+    color: black !important;
   }
 
   .print-area {
+    background: white !important;
+    color: black !important;
     border: none !important;
     box-shadow: none !important;
     padding: 0 !important;
+  }
+
+  .print-area * {
+    color: black !important;
+    border-color: #e5e7eb !important;
   }
 }

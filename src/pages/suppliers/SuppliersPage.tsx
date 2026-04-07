@@ -9,14 +9,14 @@ export function SuppliersPage() {
   return (
     <div className="p-6 space-y-5">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-semibold text-gray-900">Suppliers</h2>
+        <h2 className="text-xl font-semibold text-white">Suppliers</h2>
         <Link to="/suppliers/new">
           <Button>+ New Supplier</Button>
         </Link>
       </div>
 
       {isLoading ? (
-        <p className="text-sm text-gray-400">Loading…</p>
+        <p className="text-sm text-zinc-500">Loading…</p>
       ) : (
         <Table
           headers={['Name', 'Contact', 'Phone', 'Email']}
@@ -24,11 +24,11 @@ export function SuppliersPage() {
           empty="No suppliers yet."
         >
           {suppliers.map((s) => (
-            <tr key={s.id} className="hover:bg-gray-50">
-              <td className="px-4 py-3 font-medium text-gray-900">{s.name}</td>
-              <td className="px-4 py-3 text-gray-500">{s.contact_name ?? '—'}</td>
-              <td className="px-4 py-3 text-gray-500">{s.phone ?? '—'}</td>
-              <td className="px-4 py-3 text-gray-500">{s.email ?? '—'}</td>
+            <tr key={s.id} className="hover:bg-zinc-900/50 transition-colors">
+              <td className="px-4 py-3 font-medium text-white">{s.name}</td>
+              <td className="px-4 py-3 text-zinc-400">{s.contact_name ?? '—'}</td>
+              <td className="px-4 py-3 text-zinc-400">{s.phone ?? '—'}</td>
+              <td className="px-4 py-3 text-zinc-400">{s.email ?? '—'}</td>
             </tr>
           ))}
         </Table>

@@ -63,7 +63,7 @@ export function PurchaseOrderFormPage() {
 
   return (
     <div className="p-6 max-w-2xl space-y-6">
-      <h2 className="text-xl font-semibold text-gray-900">New Purchase Order</h2>
+      <h2 className="text-xl font-semibold text-white">New Purchase Order</h2>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         <div className="grid grid-cols-2 gap-4">
           <Select
@@ -78,7 +78,7 @@ export function PurchaseOrderFormPage() {
 
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-medium text-gray-700">Line Items</p>
+            <p className="text-sm font-medium text-zinc-300">Line Items</p>
             <Button type="button" variant="secondary" size="sm" onClick={addItem}>+ Add Item</Button>
           </div>
 
@@ -119,7 +119,7 @@ export function PurchaseOrderFormPage() {
                   variant="ghost"
                   size="sm"
                   onClick={() => removeItem(i)}
-                  className="mb-0.5 text-red-500 hover:text-red-700"
+                  className="mb-0.5 text-zinc-500 hover:text-blue-400"
                 >
                   ✕
                 </Button>
@@ -127,7 +127,7 @@ export function PurchaseOrderFormPage() {
             ))}
           </div>
 
-          <div className="text-right text-sm font-medium text-gray-700 pt-1">
+          <div className="text-right text-sm font-medium text-zinc-300 pt-1">
             Total: ${total.toFixed(2)}
           </div>
         </div>

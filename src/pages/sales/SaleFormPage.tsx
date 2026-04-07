@@ -55,7 +55,6 @@ export function SaleFormPage() {
 
   const onSubmit = async (values: FormValues) => {
     setStockError(null)
-    // Validate stock before submitting
     for (const item of items) {
       if (!item.product_id) continue
       const product = products.find((p) => p.id === item.product_id)
@@ -78,7 +77,7 @@ export function SaleFormPage() {
 
   return (
     <div className="p-6 max-w-2xl space-y-6">
-      <h2 className="text-xl font-semibold text-gray-900">New Sale</h2>
+      <h2 className="text-xl font-semibold text-white">New Sale</h2>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         <div className="grid grid-cols-2 gap-4">
           <Input label="Customer Name (optional)" {...register('customer_name')} />
@@ -87,14 +86,14 @@ export function SaleFormPage() {
 
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-medium text-gray-700">Items</p>
+            <p className="text-sm font-medium text-zinc-300">Items</p>
             <Button type="button" variant="secondary" size="sm" onClick={addItem}>+ Add Item</Button>
           </div>
 
           <div className="space-y-2">
             {items.map((item, i) => {
               const product = products.find((p) => p.id === item.product_id)
-              const lowStock = product && item.quantity > product.stock_quantity
+              const overStock = product && item.quantity > product.stock_quantity
               return (
                 <div key={i} className="flex gap-2 items-end">
                   <div className="flex-1">
@@ -117,7 +116,7 @@ export function SaleFormPage() {
                       min="0"
                       value={item.quantity}
                       onChange={(e) => updateItem(i, 'quantity', e.target.value)}
-                      className={lowStock ? 'border-red-400' : ''}
+                      className={overStock ? 'border-blue-600' : ''}
                     />
                   </div>
                   <div className="w-28">
@@ -135,7 +134,7 @@ export function SaleFormPage() {
                     variant="ghost"
                     size="sm"
                     onClick={() => removeItem(i)}
-                    className="mb-0.5 text-red-500 hover:text-red-700"
+                    className="mb-0.5 text-zinc-500 hover:text-blue-400"
                   >
                     ✕
                   </Button>
@@ -145,10 +144,10 @@ export function SaleFormPage() {
           </div>
 
           {stockError && (
-            <p className="text-sm text-red-500 font-medium">{stockError}</p>
+            <p className="text-sm text-blue-400 font-medium">{stockError}</p>
           )}
 
-          <div className="text-right text-sm font-medium text-gray-700 pt-1">
+          <div className="text-right text-sm font-medium text-zinc-300 pt-1">
             Total: ${total.toFixed(2)}
           </div>
         </div>

@@ -37,7 +37,7 @@ export function SupplierFormPage() {
 
   return (
     <div className="p-6 max-w-lg">
-      <h2 className="text-xl font-semibold text-gray-900 mb-6">New Supplier</h2>
+      <h2 className="text-xl font-semibold text-white mb-6">New Supplier</h2>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <Input label="Supplier Name" error={errors.name?.message} {...register('name')} />
         <Input label="Contact Name" error={errors.contact_name?.message} {...register('contact_name')} />
