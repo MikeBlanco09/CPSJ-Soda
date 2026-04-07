@@ -1,12 +1,18 @@
 import { Link } from 'react-router-dom'
-import { useProducts } from '../../hooks/useProducts'
+import { useDeleteProduct, useProducts } from '../../hooks/useProducts'
 import { Badge } from '../../components/Badge'
 import { Button } from '../../components/Button'
 import { Table } from '../../components/Table'
 
 export function ProductsPage() {
   const { data: products = [], isLoading } = useProducts()
+  const deleteProduct = useDeleteProduct()
   const lowStock = products.filter((p) => p.stock_quantity <= p.min_stock)
+
+  const handleDelete = (id: string, name: string) => {
+    if (!window.confirm(`¿Eliminar "${name}"? Esta acción no se puede deshacer.`)) return
+    deleteProduct.mutate(id)
+  }
 
   return (
     <div className="p-6 space-y-5">
@@ -55,9 +61,18 @@ export function ProductsPage() {
                 )}
               </td>
               <td className="px-4 py-3">
-                <Link to={`/products/${p.id}/edit`} className="text-xs text-blue-400 hover:text-blue-300 hover:underline">
-                  Editar
-                </Link>
+                <div className="flex items-center gap-3">
+                  <Link to={`/products/${p.id}/edit`} className="text-xs text-blue-400 hover:text-blue-300 hover:underline">
+                    Editar
+                  </Link>
+                  <button
+                    onClick={() => handleDelete(p.id, p.name)}
+                    disabled={deleteProduct.isPending}
+                    className="text-xs text-zinc-500 hover:text-blue-400 transition-colors disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                  >
+                    Eliminar
+                  </button>
+                </div>
               </td>
             </tr>
           ))}
