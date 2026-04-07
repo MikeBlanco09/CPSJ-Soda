@@ -2,6 +2,7 @@ import { NavLink, Outlet } from 'react-router-dom'
 
 const navItems = [
   { to: '/products', label: 'Productos', icon: '📦' },
+  { to: '/categories', label: 'Categorías', icon: '🏷️' },
   { to: '/suppliers', label: 'Proveedores', icon: '🏭' },
   { to: '/orders', label: 'Órdenes de Compra', icon: '🛒' },
   { to: '/sales', label: 'Ventas', icon: '🧾' },
