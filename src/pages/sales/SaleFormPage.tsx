@@ -55,11 +55,14 @@ export function SaleFormPage() {
 
   const onSubmit = async (values: FormValues) => {
     setStockError(null)
+    // Validate available stock before submitting
     for (const item of items) {
       if (!item.product_id) continue
       const product = products.find((p) => p.id === item.product_id)
       if (product && item.quantity > product.stock_quantity) {
-        setStockError(`Not enough stock for "${product.name}". Available: ${product.stock_quantity} ${product.unit}`)
+        setStockError(
+          `Stock insuficiente para "${product.name}". Disponible: ${product.stock_quantity} ${product.unit}`
+        )
         return
       }
     }
@@ -77,17 +80,17 @@ export function SaleFormPage() {
 
   return (
     <div className="p-6 max-w-2xl space-y-6">
-      <h2 className="text-xl font-semibold text-white">New Sale</h2>
+      <h2 className="text-xl font-semibold text-white">Nueva Venta</h2>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         <div className="grid grid-cols-2 gap-4">
-          <Input label="Customer Name (optional)" {...register('customer_name')} />
-          <Input label="Notes (optional)" {...register('notes')} />
+          <Input label="Nombre del Cliente (opcional)" {...register('customer_name')} />
+          <Input label="Notas (opcional)" {...register('notes')} />
         </div>
 
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-medium text-zinc-300">Items</p>
-            <Button type="button" variant="secondary" size="sm" onClick={addItem}>+ Add Item</Button>
+            <p className="text-sm font-medium text-zinc-300">Artículos</p>
+            <Button type="button" variant="secondary" size="sm" onClick={addItem}>+ Agregar Artículo</Button>
           </div>
 
           <div className="space-y-2">
@@ -98,8 +101,8 @@ export function SaleFormPage() {
                 <div key={i} className="flex gap-2 items-end">
                   <div className="flex-1">
                     <Select
-                      label={i === 0 ? 'Product' : ''}
-                      placeholder="— Select product —"
+                      label={i === 0 ? 'Producto' : ''}
+                      placeholder="— Seleccionar producto —"
                       options={products.map((p) => ({
                         value: p.id,
                         label: `${p.name} (stock: ${p.stock_quantity} ${p.unit})`,
@@ -110,7 +113,7 @@ export function SaleFormPage() {
                   </div>
                   <div className="w-24">
                     <Input
-                      label={i === 0 ? 'Qty' : ''}
+                      label={i === 0 ? 'Cantidad' : ''}
                       type="number"
                       step="0.01"
                       min="0"
@@ -121,7 +124,7 @@ export function SaleFormPage() {
                   </div>
                   <div className="w-28">
                     <Input
-                      label={i === 0 ? 'Unit Price ($)' : ''}
+                      label={i === 0 ? 'Precio Unitario ($)' : ''}
                       type="number"
                       step="0.01"
                       min="0"
@@ -154,10 +157,10 @@ export function SaleFormPage() {
 
         <div className="flex gap-3">
           <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? 'Confirming…' : 'Confirm Sale'}
+            {isSubmitting ? 'Confirmando…' : 'Confirmar Venta'}
           </Button>
           <Button type="button" variant="secondary" onClick={() => navigate('/sales')}>
-            Cancel
+            Cancelar
           </Button>
         </div>
       </form>

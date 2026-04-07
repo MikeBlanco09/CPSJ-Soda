@@ -7,10 +7,10 @@ import { Input } from '../../components/Input'
 import { Button } from '../../components/Button'
 
 const schema = z.object({
-  name: z.string().min(1, 'Name is required'),
+  name: z.string().min(1, 'El nombre es requerido'),
   contact_name: z.string().optional(),
   phone: z.string().optional(),
-  email: z.string().email('Invalid email').optional().or(z.literal('')),
+  email: z.string().email('Correo inválido').optional().or(z.literal('')),
 })
 
 type FormValues = z.infer<typeof schema>
@@ -37,18 +37,18 @@ export function SupplierFormPage() {
 
   return (
     <div className="p-6 max-w-lg">
-      <h2 className="text-xl font-semibold text-white mb-6">New Supplier</h2>
+      <h2 className="text-xl font-semibold text-white mb-6">Nuevo Proveedor</h2>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-        <Input label="Supplier Name" error={errors.name?.message} {...register('name')} />
-        <Input label="Contact Name" error={errors.contact_name?.message} {...register('contact_name')} />
-        <Input label="Phone" error={errors.phone?.message} {...register('phone')} />
-        <Input label="Email" type="email" error={errors.email?.message} {...register('email')} />
+        <Input label="Nombre del Proveedor" error={errors.name?.message} {...register('name')} />
+        <Input label="Nombre de Contacto" error={errors.contact_name?.message} {...register('contact_name')} />
+        <Input label="Teléfono" error={errors.phone?.message} {...register('phone')} />
+        <Input label="Correo Electrónico" type="email" error={errors.email?.message} {...register('email')} />
         <div className="flex gap-3 pt-2">
           <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? 'Saving…' : 'Create Supplier'}
+            {isSubmitting ? 'Guardando…' : 'Crear Proveedor'}
           </Button>
           <Button type="button" variant="secondary" onClick={() => navigate('/suppliers')}>
-            Cancel
+            Cancelar
           </Button>
         </div>
       </form>

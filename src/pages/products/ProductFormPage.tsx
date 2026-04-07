@@ -11,15 +11,15 @@ import { Select } from '../../components/Select'
 import { Button } from '../../components/Button'
 
 const schema = z.object({
-  name: z.string().min(1, 'Name is required'),
-  sku: z.string().min(1, 'SKU is required'),
-  unit: z.string().min(1, 'Unit is required'),
+  name: z.string().min(1, 'El nombre es requerido'),
+  sku: z.string().min(1, 'El SKU es requerido'),
+  unit: z.string().min(1, 'La unidad es requerida'),
   category_id: z.string().optional(),
   supplier_id: z.string().optional(),
-  cost_price: z.number().min(0, 'Must be 0 or more'),
-  sale_price: z.number().min(0, 'Must be 0 or more'),
-  stock_quantity: z.number().min(0, 'Must be 0 or more'),
-  min_stock: z.number().min(0, 'Must be 0 or more'),
+  cost_price: z.number().min(0, 'Debe ser 0 o más'),
+  sale_price: z.number().min(0, 'Debe ser 0 o más'),
+  stock_quantity: z.number().min(0, 'Debe ser 0 o más'),
+  min_stock: z.number().min(0, 'Debe ser 0 o más'),
 })
 
 type FormValues = z.infer<typeof schema>
@@ -74,35 +74,37 @@ export function ProductFormPage() {
 
   return (
     <div className="p-6 max-w-lg">
-      <h2 className="text-xl font-semibold text-white mb-6">{isEdit ? 'Edit Product' : 'New Product'}</h2>
+      <h2 className="text-xl font-semibold text-white mb-6">
+        {isEdit ? 'Editar Producto' : 'Nuevo Producto'}
+      </h2>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-        <Input label="Name" error={errors.name?.message} {...register('name')} />
+        <Input label="Nombre" error={errors.name?.message} {...register('name')} />
         <Input label="SKU" error={errors.sku?.message} {...register('sku')} />
-        <Input label="Unit (e.g. kg, unit, box)" error={errors.unit?.message} {...register('unit')} />
+        <Input label="Unidad (ej. kg, unidad, caja)" error={errors.unit?.message} {...register('unit')} />
         <Select
-          label="Category"
-          placeholder="— Select category —"
+          label="Categoría"
+          placeholder="— Seleccionar categoría —"
           options={categories.map((c) => ({ value: c.id, label: c.name }))}
           error={errors.category_id?.message}
           {...register('category_id')}
         />
         <Select
-          label="Supplier"
-          placeholder="— Select supplier —"
+          label="Proveedor"
+          placeholder="— Seleccionar proveedor —"
           options={suppliers.map((s) => ({ value: s.id, label: s.name }))}
           error={errors.supplier_id?.message}
           {...register('supplier_id')}
         />
         <div className="grid grid-cols-2 gap-3">
           <Input
-            label="Cost Price ($)"
+            label="Precio de Costo ($)"
             type="number"
             step="0.01"
             error={errors.cost_price?.message}
             {...register('cost_price', { valueAsNumber: true })}
           />
           <Input
-            label="Sale Price ($)"
+            label="Precio de Venta ($)"
             type="number"
             step="0.01"
             error={errors.sale_price?.message}
@@ -111,14 +113,14 @@ export function ProductFormPage() {
         </div>
         <div className="grid grid-cols-2 gap-3">
           <Input
-            label="Stock Quantity"
+            label="Cantidad en Stock"
             type="number"
             step="0.01"
             error={errors.stock_quantity?.message}
             {...register('stock_quantity', { valueAsNumber: true })}
           />
           <Input
-            label="Min Stock (alert threshold)"
+            label="Stock Mínimo (alerta)"
             type="number"
             step="0.01"
             error={errors.min_stock?.message}
@@ -127,10 +129,10 @@ export function ProductFormPage() {
         </div>
         <div className="flex gap-3 pt-2">
           <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? 'Saving…' : isEdit ? 'Save Changes' : 'Create Product'}
+            {isSubmitting ? 'Guardando…' : isEdit ? 'Guardar Cambios' : 'Crear Producto'}
           </Button>
           <Button type="button" variant="secondary" onClick={() => navigate('/products')}>
-            Cancel
+            Cancelar
           </Button>
         </div>
       </form>

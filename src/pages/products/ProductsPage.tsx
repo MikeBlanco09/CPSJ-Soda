@@ -11,15 +11,15 @@ export function ProductsPage() {
   return (
     <div className="p-6 space-y-5">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-semibold text-white">Products</h2>
+        <h2 className="text-xl font-semibold text-white">Productos</h2>
         <Link to="/products/new">
-          <Button>+ New Product</Button>
+          <Button>+ Nuevo Producto</Button>
         </Link>
       </div>
 
       {lowStock.length > 0 && (
         <div className="rounded-lg border border-blue-900 bg-blue-950/40 px-4 py-3">
-          <p className="text-sm font-medium text-blue-300 mb-1">Low stock alert</p>
+          <p className="text-sm font-medium text-blue-300 mb-1">Alerta de stock bajo</p>
           <div className="flex flex-wrap gap-1.5">
             {lowStock.map((p) => (
               <span key={p.id} className="inline-flex items-center gap-1 rounded-full bg-blue-900/50 px-2.5 py-0.5 text-xs font-medium text-blue-300 ring-1 ring-blue-800">
@@ -31,12 +31,12 @@ export function ProductsPage() {
       )}
 
       {isLoading ? (
-        <p className="text-sm text-zinc-500">Loading…</p>
+        <p className="text-sm text-zinc-500">Cargando…</p>
       ) : (
         <Table
-          headers={['Name', 'SKU', 'Unit', 'Cost Price', 'Sale Price', 'Stock', 'Min Stock', 'Status', '']}
+          headers={['Nombre', 'SKU', 'Unidad', 'Precio Costo', 'Precio Venta', 'Stock', 'Stock Mínimo', 'Estado', '']}
           rows={products.length}
-          empty="No products yet. Add your first product."
+          empty="Sin productos. Agrega el primero."
         >
           {products.map((p) => (
             <tr key={p.id} className="hover:bg-zinc-900/50 transition-colors">
@@ -49,14 +49,14 @@ export function ProductsPage() {
               <td className="px-4 py-3 text-zinc-500">{p.min_stock}</td>
               <td className="px-4 py-3">
                 {p.stock_quantity <= p.min_stock ? (
-                  <Badge color="red">Low stock</Badge>
+                  <Badge color="red">Stock bajo</Badge>
                 ) : (
                   <Badge color="green">OK</Badge>
                 )}
               </td>
               <td className="px-4 py-3">
                 <Link to={`/products/${p.id}/edit`} className="text-xs text-blue-400 hover:text-blue-300 hover:underline">
-                  Edit
+                  Editar
                 </Link>
               </td>
             </tr>

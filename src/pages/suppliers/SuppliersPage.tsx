@@ -9,19 +9,19 @@ export function SuppliersPage() {
   return (
     <div className="p-6 space-y-5">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-semibold text-white">Suppliers</h2>
+        <h2 className="text-xl font-semibold text-white">Proveedores</h2>
         <Link to="/suppliers/new">
-          <Button>+ New Supplier</Button>
+          <Button>+ Nuevo Proveedor</Button>
         </Link>
       </div>
 
       {isLoading ? (
-        <p className="text-sm text-zinc-500">Loading…</p>
+        <p className="text-sm text-zinc-500">Cargando…</p>
       ) : (
         <Table
-          headers={['Name', 'Contact', 'Phone', 'Email']}
+          headers={['Nombre', 'Contacto', 'Teléfono', 'Correo']}
           rows={suppliers.length}
-          empty="No suppliers yet."
+          empty="Sin proveedores registrados."
         >
           {suppliers.map((s) => (
             <tr key={s.id} className="hover:bg-zinc-900/50 transition-colors">

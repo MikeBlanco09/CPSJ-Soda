@@ -1,10 +1,10 @@
 import { NavLink, Outlet } from 'react-router-dom'
 
 const navItems = [
-  { to: '/products', label: 'Products', icon: '📦' },
-  { to: '/suppliers', label: 'Suppliers', icon: '🏭' },
-  { to: '/orders', label: 'Purchase Orders', icon: '🛒' },
-  { to: '/sales', label: 'Sales', icon: '🧾' },
+  { to: '/products', label: 'Productos', icon: '📦' },
+  { to: '/suppliers', label: 'Proveedores', icon: '🏭' },
+  { to: '/orders', label: 'Órdenes de Compra', icon: '🛒' },
+  { to: '/sales', label: 'Ventas', icon: '🧾' },
 ]
 
 export function Layout() {
@@ -12,8 +12,8 @@ export function Layout() {
     <div className="flex min-h-screen bg-black">
       <aside className="no-print w-56 shrink-0 border-r border-zinc-800 bg-zinc-950 flex flex-col">
         <div className="px-5 py-5 border-b border-zinc-800">
-          <h1 className="text-base font-semibold text-white leading-tight">NGO Inventory</h1>
-          <p className="text-xs text-zinc-500 mt-0.5">Stock & Sales</p>
+          <h1 className="text-base font-semibold text-white leading-tight">CPSJ-Soda</h1>
+          <p className="text-xs text-zinc-500 mt-0.5">Inventario y Ventas</p>
         </div>
         <nav className="flex-1 px-3 py-4 space-y-0.5">
           {navItems.map(({ to, label, icon }) => (
