@@ -34,6 +34,37 @@ export function useSale(id: string) {
   })
 }
 
+export function useUpdateSale() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async ({ id, customer_name, notes }: { id: string; customer_name: string; notes: string }) => {
+      const { data, error } = await supabase
+        .from('sales')
+        .update({ customer_name: customer_name || null, notes: notes || null })
+        .eq('id', id)
+        .select()
+        .single()
+      if (error) throw error
+      return data
+    },
+    onSuccess: (_data, { id }) => {
+      queryClient.invalidateQueries({ queryKey: ['sales'] })
+      queryClient.invalidateQueries({ queryKey: ['sales', id] })
+    },
+  })
+}
+
+export function useDeleteSale() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from('sales').delete().eq('id', id)
+      if (error) throw error
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['sales'] }),
+  })
+}
+
 interface CreateSaleInput {
   customer_name: string
   notes: string

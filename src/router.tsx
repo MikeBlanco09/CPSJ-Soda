@@ -9,6 +9,7 @@ import { PurchaseOrderFormPage } from './pages/orders/PurchaseOrderFormPage'
 import { PurchaseOrderDetailPage } from './pages/orders/PurchaseOrderDetailPage'
 import { SalesPage } from './pages/sales/SalesPage'
 import { SaleFormPage } from './pages/sales/SaleFormPage'
+import { SaleEditPage } from './pages/sales/SaleEditPage'
 import { SaleDetailPage } from './pages/sales/SaleDetailPage'
 
 export const router = createBrowserRouter([
@@ -27,6 +28,7 @@ export const router = createBrowserRouter([
       { path: 'orders/:id', element: <PurchaseOrderDetailPage /> },
       { path: 'sales', element: <SalesPage /> },
       { path: 'sales/new', element: <SaleFormPage /> },
+      { path: 'sales/:id/edit', element: <SaleEditPage /> },
       { path: 'sales/:id', element: <SaleDetailPage /> },
     ],
   },
