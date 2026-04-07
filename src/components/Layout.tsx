@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet } from 'react-router-dom'
 
 const navItems = [
   { to: '/products', label: 'Productos', icon: '📦' },
@@ -12,10 +12,10 @@ export function Layout() {
   return (
     <div className="flex min-h-screen bg-black">
       <aside className="no-print w-56 shrink-0 border-r border-zinc-800 bg-zinc-950 flex flex-col">
-        <div className="px-5 py-5 border-b border-zinc-800">
+        <Link to="/sales/new" className="px-5 py-5 border-b border-zinc-800 block hover:bg-zinc-900 transition-colors">
           <h1 className="text-base font-semibold text-white leading-tight">CPSJ-Soda</h1>
           <p className="text-xs text-zinc-500 mt-0.5">Inventario y Ventas</p>
-        </div>
+        </Link>
         <nav className="flex-1 px-3 py-4 space-y-0.5">
           {navItems.map(({ to, label, icon }) => (
             <NavLink

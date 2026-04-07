@@ -84,14 +84,13 @@ export function PurchaseOrderDetailPage() {
       )}
 
       <Table
-        headers={['Producto', 'Unidad', 'Cantidad', 'Precio Unitario', 'Subtotal']}
+        headers={['Producto', 'Cantidad', 'Precio Unitario', 'Subtotal']}
         rows={order.order_items.length}
         empty="Sin artículos."
       >
         {order.order_items.map((it) => (
           <tr key={it.id} className="hover:bg-zinc-900/50 transition-colors">
             <td className="px-4 py-3 font-medium text-white">{it.products?.name ?? '—'}</td>
-            <td className="px-4 py-3 text-zinc-500">{it.products?.unit ?? '—'}</td>
             <td className="px-4 py-3 text-zinc-300">{it.quantity}</td>
             <td className="px-4 py-3 text-zinc-300">${Number(it.unit_price).toFixed(2)}</td>
             <td className="px-4 py-3 text-zinc-300">${(it.quantity * it.unit_price).toFixed(2)}</td>

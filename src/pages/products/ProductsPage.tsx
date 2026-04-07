@@ -34,7 +34,7 @@ export function ProductsPage() {
           <div className="flex flex-wrap gap-1.5">
             {lowStock.map((p) => (
               <span key={p.id} className="inline-flex items-center gap-1 rounded-full bg-blue-900/50 px-2.5 py-0.5 text-xs font-medium text-blue-300 ring-1 ring-blue-800">
-                ⚠ {p.name} ({p.stock_quantity} {p.unit})
+                ⚠ {p.name} ({p.stock_quantity})
               </span>
             ))}
           </div>
@@ -45,7 +45,7 @@ export function ProductsPage() {
         <p className="text-sm text-zinc-500">Cargando…</p>
       ) : (
         <Table
-          headers={['Nombre', 'SKU', 'Unidad', 'Precio Costo', 'Precio Venta', 'Stock', 'Stock Mínimo', 'Estado', '']}
+          headers={['Nombre', 'SKU', 'Precio Costo', 'Precio Venta', 'Stock', 'Stock Mínimo', 'Estado', '']}
           rows={products.length}
           empty="Sin productos. Agrega el primero."
         >
@@ -53,7 +53,6 @@ export function ProductsPage() {
             <tr key={p.id} className="hover:bg-zinc-900/50 transition-colors">
               <td className="px-4 py-3 font-medium text-white">{p.name}</td>
               <td className="px-4 py-3 text-zinc-500 font-mono text-xs">{p.sku}</td>
-              <td className="px-4 py-3 text-zinc-400">{p.unit}</td>
               <td className="px-4 py-3 text-zinc-400">₡{Number(p.cost_price).toFixed(2)}</td>
               <td className="px-4 py-3 text-zinc-400">₡{Number(p.sale_price).toFixed(2)}</td>
               <td className="px-4 py-3 text-white font-medium">{p.stock_quantity}</td>

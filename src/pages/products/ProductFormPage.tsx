@@ -17,15 +17,17 @@ const generateSku = () => {
   return `PRD-${random}`
 }
 
+const numField = (emptyMsg: string, negativeMsg: string) =>
+  z.number({ error: emptyMsg }).min(0, negativeMsg)
+
 const schema = z.object({
   name: z.string().min(1, 'El nombre es requerido'),
-  unit: z.string().min(1, 'La unidad es requerida'),
   category_id: z.string().optional(),
   supplier_id: z.string().optional(),
-  cost_price: z.number().min(0, 'Debe ser 0 o más'),
-  sale_price: z.number().min(0, 'Debe ser 0 o más'),
-  stock_quantity: z.number().min(0, 'Debe ser 0 o más'),
-  min_stock: z.number().min(0, 'Debe ser 0 o más'),
+  cost_price: numField('Ingrese un precio de costo válido', 'El precio de costo no puede ser negativo'),
+  sale_price: numField('Ingrese un precio de venta válido', 'El precio de venta no puede ser negativo'),
+  stock_quantity: numField('Ingrese una cantidad en stock válida', 'La cantidad en stock no puede ser negativa'),
+  min_stock: numField('Ingrese un stock mínimo válido', 'El stock mínimo no puede ser negativo'),
 })
 
 type FormValues = z.infer<typeof schema>
@@ -52,7 +54,6 @@ export function ProductFormPage() {
     if (product) {
       reset({
         name: product.name,
-        unit: product.unit,
         category_id: product.category_id ?? '',
         supplier_id: product.supplier_id ?? '',
         cost_price: product.cost_price,
@@ -85,7 +86,6 @@ export function ProductFormPage() {
       </h2>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <Input label="Nombre" error={errors.name?.message} {...register('name')} />
-        <Input label="Unidad (ej. kg, unidad, caja)" error={errors.unit?.message} {...register('unit')} />
         <Select
           label="Categoría"
           placeholder="— Seleccionar categoría —"
@@ -104,14 +104,14 @@ export function ProductFormPage() {
           <Input
             label="Precio de Costo (₡)"
             type="number"
-            step="0.01"
+            step="1"
             error={errors.cost_price?.message}
             {...register('cost_price', { valueAsNumber: true })}
           />
           <Input
             label="Precio de Venta (₡)"
             type="number"
-            step="0.01"
+            step="1"
             error={errors.sale_price?.message}
             {...register('sale_price', { valueAsNumber: true })}
           />
@@ -120,14 +120,14 @@ export function ProductFormPage() {
           <Input
             label="Cantidad en Stock"
             type="number"
-            step="0.01"
+            step="1"
             error={errors.stock_quantity?.message}
             {...register('stock_quantity', { valueAsNumber: true })}
           />
           <Input
             label="Stock Mínimo (alerta)"
             type="number"
-            step="0.01"
+            step="1"
             error={errors.min_stock?.message}
             {...register('min_stock', { valueAsNumber: true })}
           />

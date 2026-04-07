@@ -52,12 +52,11 @@ export function SaleDetailPage() {
               <tr key={it.id}>
                 <td className="py-2 text-white">
                   {it.products?.name ?? '—'}
-                  {it.products?.unit && <span className="text-zinc-500 ml-1">({it.products.unit})</span>}
                 </td>
                 <td className="py-2 text-right text-zinc-300">{it.quantity}</td>
-                <td className="py-2 text-right text-zinc-300">${Number(it.unit_price).toFixed(2)}</td>
+                <td className="py-2 text-right text-zinc-300">₡{Number(it.unit_price).toFixed(2)}</td>
                 <td className="py-2 text-right text-white font-medium">
-                  ${(it.quantity * it.unit_price).toFixed(2)}
+                  ₡{(it.quantity * it.unit_price).toFixed(2)}
                 </td>
               </tr>
             ))}
@@ -65,7 +64,7 @@ export function SaleDetailPage() {
           <tfoot>
             <tr className="border-t-2 border-zinc-700">
               <td colSpan={3} className="py-3 text-right font-bold text-zinc-300">Total</td>
-              <td className="py-3 text-right font-bold text-white text-base">${total.toFixed(2)}</td>
+              <td className="py-3 text-right font-bold text-white text-base">₡{total.toFixed(2)}</td>
             </tr>
           </tfoot>
         </table>

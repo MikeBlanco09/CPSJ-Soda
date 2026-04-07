@@ -19,7 +19,6 @@ export interface Product {
   sku: string
   category_id: string | null
   supplier_id: string | null
-  unit: string
   cost_price: number
   sale_price: number
   stock_quantity: number

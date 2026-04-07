@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '../lib/supabase'
 import type { Sale, SaleItem } from '../types'
 
-type SaleWithItems = Sale & { sale_items: (SaleItem & { products: { name: string; unit: string } | null })[] }
+type SaleWithItems = Sale & { sale_items: (SaleItem & { products: { name: string } | null })[] }
 
 export function useSales() {
   return useQuery<Sale[]>({
@@ -24,7 +24,7 @@ export function useSale(id: string) {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('sales')
-        .select('*, sale_items(*, products(name, unit))')
+        .select('*, sale_items(*, products(name))')
         .eq('id', id)
         .single()
       if (error) throw error

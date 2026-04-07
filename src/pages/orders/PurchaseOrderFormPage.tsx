@@ -89,7 +89,7 @@ export function PurchaseOrderFormPage() {
                   <Select
                     label={i === 0 ? 'Producto' : ''}
                     placeholder="— Seleccionar producto —"
-                    options={products.map((p) => ({ value: p.id, label: `${p.name} (${p.unit})` }))}
+                    options={products.map((p) => ({ value: p.id, label: p.name }))}
                     value={item.product_id}
                     onChange={(e) => updateItem(i, 'product_id', e.target.value)}
                   />
