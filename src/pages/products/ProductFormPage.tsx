@@ -27,7 +27,6 @@ const schema = z.object({
   cost_price: numField('Ingrese un precio de costo válido', 'El precio de costo no puede ser negativo'),
   sale_price: numField('Ingrese un precio de venta válido', 'El precio de venta no puede ser negativo'),
   stock_quantity: numField('Ingrese una cantidad en stock válida', 'La cantidad en stock no puede ser negativa'),
-  min_stock: numField('Ingrese un stock mínimo válido', 'El stock mínimo no puede ser negativo'),
 })
 
 type FormValues = z.infer<typeof schema>
@@ -59,7 +58,6 @@ export function ProductFormPage() {
         cost_price: product.cost_price,
         sale_price: product.sale_price,
         stock_quantity: product.stock_quantity,
-        min_stock: product.min_stock,
       })
     }
   }, [product, reset])
@@ -71,10 +69,10 @@ export function ProductFormPage() {
       supplier_id: values.supplier_id || null,
     }
     if (isEdit && id) {
-      // Keep the existing SKU when editing
-      await updateProduct.mutateAsync({ id, sku: product!.sku, ...payload })
+      // Keep the existing SKU and min_stock when editing
+      await updateProduct.mutateAsync({ id, sku: product!.sku, min_stock: product!.min_stock, ...payload })
     } else {
-      await createProduct.mutateAsync({ sku: generateSku(), ...payload })
+      await createProduct.mutateAsync({ sku: generateSku(), min_stock: 2, ...payload })
     }
     navigate('/products')
   }
@@ -116,22 +114,13 @@ export function ProductFormPage() {
             {...register('sale_price', { valueAsNumber: true })}
           />
         </div>
-        <div className="grid grid-cols-2 gap-3">
-          <Input
-            label="Cantidad en Stock"
-            type="number"
-            step="1"
-            error={errors.stock_quantity?.message}
-            {...register('stock_quantity', { valueAsNumber: true })}
-          />
-          <Input
-            label="Stock Mínimo (alerta)"
-            type="number"
-            step="1"
-            error={errors.min_stock?.message}
-            {...register('min_stock', { valueAsNumber: true })}
-          />
-        </div>
+        <Input
+          label="Cantidad en Stock"
+          type="number"
+          step="1"
+          error={errors.stock_quantity?.message}
+          {...register('stock_quantity', { valueAsNumber: true })}
+        />
         <div className="flex gap-3 pt-2">
           <Button type="submit" disabled={isSubmitting}>
             {isSubmitting ? 'Guardando…' : isEdit ? 'Guardar Cambios' : 'Crear Producto'}

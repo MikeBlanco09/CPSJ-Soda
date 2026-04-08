@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCategories, useDeleteCategory } from '../../hooks/useCategories'
+import { useProducts } from '../../hooks/useProducts'
 import { Button } from '../../components/Button'
 import { ConfirmDialog } from '../../components/ConfirmDialog'
 import { Table } from '../../components/Table'
 
 export function CategoriesPage() {
   const { data: categories = [], isLoading } = useCategories()
+  const { data: products = [] } = useProducts()
   const deleteCategory = useDeleteCategory()
 
   const [pendingDelete, setPendingDelete] = useState<{ id: string; name: string } | null>(null)
@@ -30,13 +32,14 @@ export function CategoriesPage() {
         <p className="text-sm text-zinc-500">Cargando…</p>
       ) : (
         <Table
-          headers={['Nombre', 'Fecha de creación', '']}
+          headers={['Nombre', 'Productos', 'Fecha de creación', '']}
           rows={categories.length}
           empty="Sin categorías registradas."
         >
           {categories.map((c) => (
             <tr key={c.id} className="hover:bg-zinc-900/50 transition-colors">
               <td className="px-4 py-3 font-medium text-white">{c.name}</td>
+              <td className="px-4 py-3 text-zinc-400">{products.filter((p) => p.category_id === c.id).length}</td>
               <td className="px-4 py-3 text-zinc-500 text-xs">
                 {new Date(c.created_at).toLocaleDateString()}
               </td>

@@ -9,6 +9,7 @@ import { Table } from '../../components/Table'
 export function ProductsPage() {
   const { data: products = [], isLoading } = useProducts()
   const deleteProduct = useDeleteProduct()
+  const sorted = [...products].sort((a, b) => a.name.localeCompare(b.name, 'es'))
   const lowStock = products.filter((p) => p.stock_quantity <= p.min_stock)
 
   const [pendingDelete, setPendingDelete] = useState<{ id: string; name: string } | null>(null)
@@ -29,11 +30,11 @@ export function ProductsPage() {
       </div>
 
       {lowStock.length > 0 && (
-        <div className="rounded-lg border border-blue-900 bg-blue-950/40 px-4 py-3">
-          <p className="text-sm font-medium text-blue-300 mb-1">Alerta de stock bajo</p>
+        <div className="rounded-lg border border-red-900 bg-red-950/40 px-4 py-3">
+          <p className="text-sm font-medium text-red-300 mb-1">Alerta de stock bajo</p>
           <div className="flex flex-wrap gap-1.5">
             {lowStock.map((p) => (
-              <span key={p.id} className="inline-flex items-center gap-1 rounded-full bg-blue-900/50 px-2.5 py-0.5 text-xs font-medium text-blue-300 ring-1 ring-blue-800">
+              <span key={p.id} className="inline-flex items-center gap-1 rounded-full bg-red-900/50 px-2.5 py-0.5 text-xs font-medium text-red-300 ring-1 ring-red-800">
                 ⚠ {p.name} ({p.stock_quantity})
               </span>
             ))}
@@ -45,19 +46,19 @@ export function ProductsPage() {
         <p className="text-sm text-zinc-500">Cargando…</p>
       ) : (
         <Table
-          headers={['Nombre', 'SKU', 'Precio Costo', 'Precio Venta', 'Stock', 'Stock Mínimo', 'Estado', '']}
+          headers={['Nombre', 'Precio Costo', 'Precio Venta', 'Stock', 'Estado', '']}
           rows={products.length}
           empty="Sin productos. Agrega el primero."
         >
-          {products.map((p) => (
+          {sorted.map((p) => (
             <tr key={p.id} className="hover:bg-zinc-900/50 transition-colors">
-              <td className="px-4 py-3 font-medium text-white">{p.name}</td>
-              <td className="px-4 py-3 text-zinc-500 font-mono text-xs">{p.sku}</td>
+              <td className="px-4 py-3 font-medium text-white">
+                <Link to={`/products/${p.id}`} className="hover:text-blue-400 transition-colors">{p.name}</Link>
+              </td>
               <td className="px-4 py-3 text-zinc-400">₡{Number(p.cost_price).toFixed(2)}</td>
               <td className="px-4 py-3 text-zinc-400">₡{Number(p.sale_price).toFixed(2)}</td>
               <td className="px-4 py-3 text-white font-medium">{p.stock_quantity}</td>
-              <td className="px-4 py-3 text-zinc-500">{p.min_stock}</td>
-              <td className="px-4 py-3">
+<td className="px-4 py-3">
                 {p.stock_quantity <= p.min_stock ? (
                   <Badge color="red">Stock bajo</Badge>
                 ) : (

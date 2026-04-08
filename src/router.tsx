@@ -2,6 +2,7 @@ import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { ProductsPage } from './pages/products/ProductsPage'
 import { ProductFormPage } from './pages/products/ProductFormPage'
+import { ProductDetailPage } from './pages/products/ProductDetailPage'
 import { SuppliersPage } from './pages/suppliers/SuppliersPage'
 import { SupplierFormPage } from './pages/suppliers/SupplierFormPage'
 import { PurchaseOrdersPage } from './pages/orders/PurchaseOrdersPage'
@@ -22,6 +23,7 @@ export const router = createBrowserRouter([
       { index: true, element: <Navigate to="/sales/new" replace /> },
       { path: 'products', element: <ProductsPage /> },
       { path: 'products/new', element: <ProductFormPage /> },
+      { path: 'products/:id', element: <ProductDetailPage /> },
       { path: 'products/:id/edit', element: <ProductFormPage /> },
       { path: 'categories', element: <CategoriesPage /> },
       { path: 'categories/new', element: <CategoryFormPage /> },
