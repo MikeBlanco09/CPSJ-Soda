@@ -29,7 +29,7 @@ export function SalesPage() {
       <div className="flex items-center justify-between">
         <h2 className="text-xl font-semibold text-white">Ventas</h2>
         <Link to="/sales/new">
-          <Button>+ Nueva Venta</Button>
+          <Button>+ Crear Venta</Button>
         </Link>
       </div>
 

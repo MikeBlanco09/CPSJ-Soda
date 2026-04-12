@@ -30,8 +30,7 @@ export function Layout() {
   const closeMenu = () => setIsMenuOpen(false)
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-      isActive ? 'bg-blue-600 text-white' : 'text-zinc-400 hover:bg-zinc-800 hover:text-white'
+    `flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${isActive ? 'bg-blue-600 text-white' : 'text-zinc-400 hover:bg-zinc-800 hover:text-white'
     }`
 
   const sidebar = (
@@ -45,9 +44,8 @@ export function Layout() {
         <div>
           <button
             onClick={() => setProductsOpen((o) => !o)}
-            className={`w-full flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-              isProductsActive ? 'bg-blue-600 text-white' : 'text-zinc-400 hover:bg-zinc-800 hover:text-white'
-            }`}
+            className={`w-full flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${isProductsActive ? 'bg-blue-600 text-white' : 'text-zinc-400 hover:bg-zinc-800 hover:text-white'
+              }`}
           >
             <span>📦</span>
             <span className="flex-1 text-left">Productos</span>
@@ -106,9 +104,8 @@ export function Layout() {
 
       {/* Mobile drawer */}
       <div
-        className={`no-print fixed inset-y-0 left-0 z-40 flex flex-col w-56 transition-transform duration-300 md:hidden ${
-          isMenuOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        className={`no-print fixed inset-y-0 left-0 z-40 flex flex-col w-56 transition-transform duration-300 md:hidden ${isMenuOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
       >
         {sidebar}
       </div>
@@ -131,7 +128,7 @@ export function Layout() {
             to="/sales/new"
             className="inline-flex items-center gap-1.5 rounded-md bg-green-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-500 transition-colors"
           >
-            + Nueva Venta
+            + Crear Venta
           </Link>
 
           <div className="flex items-center justify-center h-8 w-8 rounded-full bg-zinc-800 border border-zinc-700 text-zinc-400 hover:text-white hover:border-zinc-500 transition-colors cursor-pointer">
