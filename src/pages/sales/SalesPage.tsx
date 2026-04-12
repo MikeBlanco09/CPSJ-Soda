@@ -61,7 +61,7 @@ export function SalesPage() {
                   </Link>
                   <Link
                     to={`/sales/${s.id}/edit`}
-                    className="inline-flex items-center gap-1.5 rounded-md bg-yellow-500 px-2.5 py-1.5 text-xs font-medium text-black hover:bg-yellow-400 transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-md bg-yellow-500 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-yellow-400 transition-colors"
                   >
                     {/* Pencil icon */}
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
