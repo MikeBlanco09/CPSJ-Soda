@@ -187,7 +187,7 @@ export function SaleFormPage() {
         )}
 
         {/* Customer info */}
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-2 gap-4 items-end">
           <Input label="Nombre del Cliente (opcional)" {...register('customer_name')} />
           <Input label="Notas (opcional)" {...register('notes')} />
           <Input label="SINPE (opcional)" {...register('sinpe_reference')} />
