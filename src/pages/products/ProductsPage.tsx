@@ -63,12 +63,13 @@ export function ProductsPage() {
           {sorted.map((p) => (
             <tr key={p.id} className="hover:bg-zinc-900/50 transition-colors">
               <td className="px-4 py-3 font-medium text-white">
+                <span className="mr-2">{p.icon ?? '📦'}</span>
                 <Link to={`/products/${p.id}`} className="hover:text-blue-400 transition-colors">{p.name}</Link>
               </td>
               <td className="px-4 py-3 text-zinc-400">₡{Number(p.cost_price).toFixed(2)}</td>
               <td className="px-4 py-3 text-zinc-400">₡{Number(p.sale_price).toFixed(2)}</td>
               <td className="px-4 py-3 text-white font-medium">{p.stock_quantity}</td>
-<td className="px-4 py-3">
+              <td className="px-4 py-3">
                 {p.stock_quantity <= p.min_stock ? (
                   <Badge color="red">Stock bajo</Badge>
                 ) : (

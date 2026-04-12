@@ -17,6 +17,7 @@ export interface Product {
   id: string
   name: string
   sku: string
+  icon: string | null
   category_id: string | null
   supplier_id: string | null
   cost_price: number

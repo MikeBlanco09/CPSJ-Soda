@@ -18,11 +18,10 @@ export function Layout() {
           <div>
             <button
               onClick={() => setProductsOpen((o) => !o)}
-              className={`w-full flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                isProductsActive
-                  ? 'bg-blue-600 text-white'
-                  : 'text-zinc-400 hover:bg-zinc-800 hover:text-white'
-              }`}
+              className={`w-full flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${isProductsActive
+                ? 'bg-blue-600 text-white'
+                : 'text-zinc-400 hover:bg-zinc-800 hover:text-white'
+                }`}
             >
               <span>📦</span>
               <span className="flex-1 text-left">Productos</span>
@@ -42,8 +41,7 @@ export function Layout() {
                   to="/products"
                   end
                   className={({ isActive }) =>
-                    `flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                      isActive ? 'bg-blue-600 text-white' : 'text-zinc-400 hover:bg-zinc-800 hover:text-white'
+                    `flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${isActive ? 'bg-blue-600 text-white' : 'text-zinc-400 hover:bg-zinc-800 hover:text-white'
                     }`
                   }
                 >
@@ -53,8 +51,7 @@ export function Layout() {
                 <NavLink
                   to="/categories"
                   className={({ isActive }) =>
-                    `flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                      isActive ? 'bg-blue-600 text-white' : 'text-zinc-400 hover:bg-zinc-800 hover:text-white'
+                    `flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${isActive ? 'bg-blue-600 text-white' : 'text-zinc-400 hover:bg-zinc-800 hover:text-white'
                     }`
                   }
                 >
@@ -67,16 +64,15 @@ export function Layout() {
 
           {/* Other nav items */}
           {[
-            { to: '/suppliers', label: 'Proveedores', icon: '🏭' },
             { to: '/sales', label: 'Ventas', icon: '🧾' },
-            { to: '/orders', label: 'Órdenes de Compra', icon: '🛒' },
+            { to: '/suppliers', label: 'Proveedores', icon: '🏭' },
+            // { to: '/orders', label: 'Órdenes de Compra', icon: '🛒' },
           ].map(({ to, label, icon }) => (
             <NavLink
               key={to}
               to={to}
               className={({ isActive }) =>
-                `flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                  isActive ? 'bg-blue-600 text-white' : 'text-zinc-400 hover:bg-zinc-800 hover:text-white'
+                `flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${isActive ? 'bg-blue-600 text-white' : 'text-zinc-400 hover:bg-zinc-800 hover:text-white'
                 }`
               }
             >
@@ -91,9 +87,9 @@ export function Layout() {
         <header className="no-print flex items-center justify-between px-6 py-3 border-b border-zinc-800 bg-zinc-950 shrink-0">
           <Link
             to="/sales/new"
-            className="text-sm font-medium text-zinc-300 hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-md bg-green-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-500 transition-colors"
           >
-            + Nueva Factura
+            + Nueva Venta
           </Link>
           <div className="flex items-center justify-center h-8 w-8 rounded-full bg-zinc-800 border border-zinc-700 text-zinc-400 hover:text-white hover:border-zinc-500 transition-colors cursor-pointer">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">

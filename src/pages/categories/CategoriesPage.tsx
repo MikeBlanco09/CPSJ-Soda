@@ -12,10 +12,13 @@ export function CategoriesPage() {
   const deleteCategory = useDeleteCategory()
 
   const [pendingDelete, setPendingDelete] = useState<{ id: string; name: string } | null>(null)
+  const [deleteError, setDeleteError] = useState<string | null>(null)
 
   const handleConfirmDelete = () => {
     if (!pendingDelete) return
-    deleteCategory.mutate(pendingDelete.id)
+    deleteCategory.mutate(pendingDelete.id, {
+      onError: () => setDeleteError('Esta categoría no puede eliminarse porque está asociada a productos existentes.'),
+    })
     setPendingDelete(null)
   }
 
@@ -27,6 +30,13 @@ export function CategoriesPage() {
           <Button>+ Nueva Categoría</Button>
         </Link>
       </div>
+
+      {deleteError && (
+        <div className="rounded-lg border border-red-900 bg-red-950/40 px-4 py-3 flex items-start justify-between gap-3">
+          <p className="text-sm text-red-300">{deleteError}</p>
+          <button onClick={() => setDeleteError(null)} className="text-red-400 hover:text-red-200 transition-colors shrink-0 cursor-pointer">✕</button>
+        </div>
+      )}
 
       {isLoading ? (
         <p className="text-sm text-zinc-500">Cargando…</p>
@@ -45,6 +55,16 @@ export function CategoriesPage() {
               </td>
               <td className="px-4 py-3">
                 <div className="flex items-center gap-2">
+                  <Link
+                    to={`/categories/${c.id}`}
+                    className="inline-flex items-center gap-1.5 rounded-md bg-green-600 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-green-500 transition-colors"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
+                      <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
+                      <path fillRule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clipRule="evenodd" />
+                    </svg>
+                    Ver
+                  </Link>
                   <Link
                     to={`/categories/${c.id}/edit`}
                     className="inline-flex items-center gap-1.5 rounded-md bg-yellow-500 px-2.5 py-1.5 text-xs font-medium text-black hover:bg-yellow-400 transition-colors"

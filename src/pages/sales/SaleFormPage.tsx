@@ -130,6 +130,7 @@ export function SaleFormPage() {
                       {inCart.quantity}
                     </span>
                   )}
+                  <span className="text-3xl mb-1">{product.icon ?? '📦'}</span>
                   <p className="text-sm font-semibold text-white leading-snug pr-5">{product.name}</p>
                   <p className="text-base font-bold text-blue-400">₡{Number(product.sale_price).toFixed(2)}</p>
                   <p className={`text-xs ${product.stock_quantity <= product.min_stock ? 'text-yellow-500' : 'text-zinc-500'}`}>

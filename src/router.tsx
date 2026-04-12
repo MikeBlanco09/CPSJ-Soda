@@ -10,6 +10,7 @@ import { PurchaseOrderFormPage } from './pages/orders/PurchaseOrderFormPage'
 import { PurchaseOrderDetailPage } from './pages/orders/PurchaseOrderDetailPage'
 import { CategoriesPage } from './pages/categories/CategoriesPage'
 import { CategoryFormPage } from './pages/categories/CategoryFormPage'
+import { CategoryDetailPage } from './pages/categories/CategoryDetailPage'
 import { SalesPage } from './pages/sales/SalesPage'
 import { SaleFormPage } from './pages/sales/SaleFormPage'
 import { SaleEditPage } from './pages/sales/SaleEditPage'
@@ -27,6 +28,7 @@ export const router = createBrowserRouter([
       { path: 'products/:id/edit', element: <ProductFormPage /> },
       { path: 'categories', element: <CategoriesPage /> },
       { path: 'categories/new', element: <CategoryFormPage /> },
+      { path: 'categories/:id', element: <CategoryDetailPage /> },
       { path: 'categories/:id/edit', element: <CategoryFormPage /> },
       { path: 'suppliers', element: <SuppliersPage /> },
       { path: 'suppliers/new', element: <SupplierFormPage /> },
