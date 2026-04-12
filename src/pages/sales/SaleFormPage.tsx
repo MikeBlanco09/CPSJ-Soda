@@ -131,6 +131,9 @@ export function SaleFormPage() {
         </div>
 
         <div className="overflow-y-auto max-h-[420px] pr-1">
+          {products.length === 0 ? (
+            <p className="text-sm text-zinc-500 py-6 text-center">No hay productos disponibles. Agrega productos antes de crear una venta.</p>
+          ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
             {products.filter((p) => {
               if (activeTab === null) return true
@@ -169,6 +172,7 @@ export function SaleFormPage() {
               )
             })}
           </div>
+          )}
         </div>
       </div>
 
