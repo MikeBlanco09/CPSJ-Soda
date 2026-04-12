@@ -10,10 +10,13 @@ export function SuppliersPage() {
   const deleteSupplier = useDeleteSupplier()
 
   const [pendingDelete, setPendingDelete] = useState<{ id: string; name: string } | null>(null)
+  const [deleteError, setDeleteError] = useState<string | null>(null)
 
   const handleConfirmDelete = () => {
     if (!pendingDelete) return
-    deleteSupplier.mutate(pendingDelete.id)
+    deleteSupplier.mutate(pendingDelete.id, {
+      onError: () => setDeleteError('Este proveedor no puede eliminarse porque está asociado a productos u órdenes existentes.'),
+    })
     setPendingDelete(null)
   }
 
@@ -25,6 +28,13 @@ export function SuppliersPage() {
           <Button>+ Nuevo Proveedor</Button>
         </Link>
       </div>
+
+      {deleteError && (
+        <div className="rounded-lg border border-red-900 bg-red-950/40 px-4 py-3 flex items-start justify-between gap-3">
+          <p className="text-sm text-red-300">{deleteError}</p>
+          <button onClick={() => setDeleteError(null)} className="text-red-400 hover:text-red-200 transition-colors shrink-0 cursor-pointer">✕</button>
+        </div>
+      )}
 
       {isLoading ? (
         <p className="text-sm text-zinc-500">Cargando…</p>
