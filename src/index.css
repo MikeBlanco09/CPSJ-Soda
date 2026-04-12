@@ -19,29 +19,64 @@ html.light {
 }
 
 @media print {
+  /* Receipt paper: 80mm wide, continuous feed.
+     For 58mm printers, select the correct paper size in the OS print dialog —
+     the content will reflow to fit. */
+  @page {
+    size: 80mm auto;
+    margin: 4mm;
+  }
+
   .no-print {
     display: none !important;
   }
 
-  aside {
+  aside, header {
     display: none !important;
   }
 
-  body {
+  html, body {
     background: white !important;
     color: black !important;
+    font-size: 11px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   .print-area {
+    width: 100% !important;
+    max-width: 100% !important;
     background: white !important;
     color: black !important;
     border: none !important;
     box-shadow: none !important;
     padding: 0 !important;
+    margin: 0 !important;
   }
 
+  /* Strip all backgrounds and colors, keep only black text */
   .print-area * {
+    background: transparent !important;
     color: black !important;
-    border-color: #e5e7eb !important;
+    border-color: #000 !important;
+    box-shadow: none !important;
+  }
+
+  /* Keep table dividers as thin black lines */
+  .print-area table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  .print-area th,
+  .print-area td {
+    padding: 3px 4px !important;
+    font-size: 11px !important;
+  }
+
+  /* Hide decorative dividers that aren't table borders */
+  .print-area .divide-y > * + * {
+    border-top: 1px solid #000 !important;
   }
 }

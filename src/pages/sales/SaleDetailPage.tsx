@@ -14,7 +14,7 @@ export function SaleDetailPage() {
   const date = new Date(sale.created_at).toLocaleString('es')
 
   return (
-    <div className="p-6 max-w-xl space-y-5">
+    <div className="p-6 max-w-xl space-y-5 print:max-w-none print:p-0">
       {/* Screen-only actions */}
       <div className="no-print flex items-center gap-3">
         <Button onClick={() => window.print()}>Imprimir Factura</Button>
@@ -48,6 +48,7 @@ export function SaleDetailPage() {
         <table className="w-full text-sm border-collapse">
           <thead>
             <tr className="border-b border-zinc-800">
+              <th className="py-2 w-6" />
               <th className="text-left py-2 font-medium text-zinc-500">Producto</th>
               <th className="text-right py-2 font-medium text-zinc-500">Cantidad</th>
               <th className="text-right py-2 font-medium text-zinc-500">Precio Unit.</th>
@@ -57,6 +58,11 @@ export function SaleDetailPage() {
           <tbody className="divide-y divide-zinc-800/60">
             {sale.sale_items.map((it) => (
               <tr key={it.id}>
+                <td className="py-2 pr-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                  </svg>
+                </td>
                 <td className="py-2 text-white">
                   {it.products?.name ?? '—'}
                 </td>
@@ -70,7 +76,7 @@ export function SaleDetailPage() {
           </tbody>
           <tfoot>
             <tr className="border-t-2 border-zinc-700">
-              <td colSpan={3} className="py-3 text-right font-bold text-zinc-300">Total</td>
+              <td colSpan={4} className="py-3 text-right font-bold text-zinc-300">Total</td>
               <td className="py-3 text-right font-bold text-white text-base">₡{total.toFixed(2)}</td>
             </tr>
           </tfoot>

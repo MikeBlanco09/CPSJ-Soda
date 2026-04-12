@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useProducts } from '../../hooks/useProducts'
+import { useCategories } from '../../hooks/useCategories'
 import { useCreateSale } from '../../hooks/useSales'
 import { Input } from '../../components/Input'
 import { Button } from '../../components/Button'
@@ -27,11 +28,13 @@ interface CartItem {
 export function SaleFormPage() {
   const navigate = useNavigate()
   const { data: products = [] } = useProducts()
+  const { data: categories = [] } = useCategories()
   const createSale = useCreateSale()
 
   // cart: keyed by product_id for O(1) lookup
   const [cart, setCart] = useState<Record<string, CartItem>>({})
   const [stockError, setStockError] = useState<string | null>(null)
+  const [activeTab, setActiveTab] = useState<string | null>(null) // null = All
 
   const {
     register,
@@ -104,12 +107,36 @@ export function SaleFormPage() {
     <div className="p-6 space-y-6 max-w-4xl">
       <h2 className="text-xl font-semibold text-white">Nueva Venta</h2>
 
-      {/* Product cards — max 8 visible (~2 rows of 4), scrollable */}
+      {/* Product cards with category tabs */}
       <div>
         <p className="text-sm font-medium text-zinc-400 mb-3">Seleccionar productos</p>
+
+        {/* Tabs */}
+        <div className="flex flex-wrap gap-1.5 mb-3">
+          {[{ id: null, name: 'Todos' }, ...categories, { id: '__none__', name: 'Sin categoría' }].map((tab) => (
+            <button
+              key={tab.id ?? 'all'}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={[
+                'px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer',
+                activeTab === tab.id
+                  ? 'bg-blue-600 text-white'
+                  : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700 hover:text-white',
+              ].join(' ')}
+            >
+              {tab.name}
+            </button>
+          ))}
+        </div>
+
         <div className="overflow-y-auto max-h-[420px] pr-1">
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-            {products.map((product) => {
+            {products.filter((p) => {
+              if (activeTab === null) return true
+              if (activeTab === '__none__') return !p.category_id
+              return p.category_id === activeTab
+            }).map((product) => {
               const inCart = cart[product.id]
               const outOfStock = product.stock_quantity <= 0
               return (

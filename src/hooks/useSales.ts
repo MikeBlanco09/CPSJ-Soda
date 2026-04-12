@@ -58,10 +58,36 @@ export function useDeleteSale() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async (id: string) => {
+      // Fetch sale items before deleting so we can restore stock
+      const { data: items, error: itemsError } = await supabase
+        .from('sale_items')
+        .select('product_id, quantity')
+        .eq('sale_id', id)
+      if (itemsError) throw itemsError
+
+      // Restore stock for each item
+      for (const item of items) {
+        const { data: product, error: prodError } = await supabase
+          .from('products')
+          .select('stock_quantity')
+          .eq('id', item.product_id)
+          .single()
+        if (prodError) throw prodError
+
+        const { error: updateError } = await supabase
+          .from('products')
+          .update({ stock_quantity: product.stock_quantity + item.quantity })
+          .eq('id', item.product_id)
+        if (updateError) throw updateError
+      }
+
       const { error } = await supabase.from('sales').delete().eq('id', id)
       if (error) throw error
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['sales'] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['sales'] })
+      queryClient.invalidateQueries({ queryKey: ['products'] })
+    },
   })
 }
 
