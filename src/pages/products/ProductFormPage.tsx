@@ -114,9 +114,6 @@ export function ProductFormPage() {
 
   return (
     <div className="p-6 max-w-lg">
-      <Button variant="secondary" onClick={() => navigate('/products')} className="mb-5">
-        Volver
-      </Button>
       <h2 className="text-xl font-semibold text-white mb-6">
         {isEdit ? 'Editar Producto' : 'Nuevo Producto'}
       </h2>
