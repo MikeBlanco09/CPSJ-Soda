@@ -37,10 +37,10 @@ export function useSale(id: string) {
 export function useUpdateSale() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: async ({ id, customer_name, notes }: { id: string; customer_name: string; notes: string }) => {
+    mutationFn: async ({ id, customer_name, notes, sinpe_reference }: { id: string; customer_name: string; notes: string; sinpe_reference: string }) => {
       const { data, error } = await supabase
         .from('sales')
-        .update({ customer_name: customer_name || null, notes: notes || null })
+        .update({ customer_name: customer_name || null, notes: notes || null, sinpe_reference: sinpe_reference || null })
         .eq('id', id)
         .select()
         .single()
@@ -68,16 +68,17 @@ export function useDeleteSale() {
 interface CreateSaleInput {
   customer_name: string
   notes: string
+  sinpe_reference: string
   items: { product_id: string; quantity: number; unit_price: number }[]
 }
 
 export function useCreateSale() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: async ({ customer_name, notes, items }: CreateSaleInput) => {
+    mutationFn: async ({ customer_name, notes, sinpe_reference, items }: CreateSaleInput) => {
       const { data: sale, error: saleError } = await supabase
         .from('sales')
-        .insert({ customer_name: customer_name || null, notes: notes || null, status: 'confirmed' })
+        .insert({ customer_name: customer_name || null, notes: notes || null, sinpe_reference: sinpe_reference || null, status: 'confirmed' })
         .select()
         .single()
       if (saleError) throw saleError

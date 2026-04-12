@@ -11,6 +11,7 @@ import { Button } from '../../components/Button'
 const schema = z.object({
   customer_name: z.string().optional(),
   notes: z.string().optional(),
+  sinpe_reference: z.string().optional(),
 })
 
 type FormValues = z.infer<typeof schema>
@@ -93,6 +94,7 @@ export function SaleFormPage() {
     const sale = await createSale.mutateAsync({
       customer_name: values.customer_name ?? '',
       notes: values.notes ?? '',
+      sinpe_reference: values.sinpe_reference ?? '',
       items: cartItems.map(({ product_id, quantity, unit_price }) => ({ product_id, quantity, unit_price })),
     })
     navigate(`/sales/${sale.id}`)
@@ -188,6 +190,7 @@ export function SaleFormPage() {
         <div className="grid grid-cols-2 gap-4">
           <Input label="Nombre del Cliente (opcional)" {...register('customer_name')} />
           <Input label="Notas (opcional)" {...register('notes')} />
+          <Input label="SINPE (opcional)" {...register('sinpe_reference')} />
         </div>
 
         <div className="flex gap-3">

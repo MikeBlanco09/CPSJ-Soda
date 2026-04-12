@@ -53,6 +53,7 @@ export interface Sale {
   customer_name: string | null
   status: SaleStatus
   notes: string | null
+  sinpe_reference: string | null
   created_at: string
 }
 

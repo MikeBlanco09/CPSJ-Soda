@@ -10,6 +10,7 @@ import { Button } from '../../components/Button'
 const schema = z.object({
   customer_name: z.string().optional(),
   notes: z.string().optional(),
+  sinpe_reference: z.string().optional(),
 })
 
 type FormValues = z.infer<typeof schema>
@@ -32,6 +33,7 @@ export function SaleEditPage() {
       reset({
         customer_name: sale.customer_name ?? '',
         notes: sale.notes ?? '',
+        sinpe_reference: sale.sinpe_reference ?? '',
       })
     }
   }, [sale, reset])
@@ -41,6 +43,7 @@ export function SaleEditPage() {
       id: id!,
       customer_name: values.customer_name ?? '',
       notes: values.notes ?? '',
+      sinpe_reference: values.sinpe_reference ?? '',
     })
     navigate('/sales')
   }
@@ -54,6 +57,7 @@ export function SaleEditPage() {
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <Input label="Nombre del Cliente (opcional)" {...register('customer_name')} />
         <Input label="Notas (opcional)" {...register('notes')} />
+        <Input label="SINPE (opcional)" {...register('sinpe_reference')} />
         <div className="flex gap-3 pt-2">
           <Button type="submit" disabled={isSubmitting}>
             {isSubmitting ? 'Guardando…' : 'Guardar Cambios'}

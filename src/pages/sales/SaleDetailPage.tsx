@@ -38,6 +38,13 @@ export function SaleDetailPage() {
           <p className="text-sm text-zinc-500 italic">{sale.notes}</p>
         )}
 
+        {sale.sinpe_reference && (
+          <div className="flex items-center gap-2 text-sm">
+            <span className="font-medium text-zinc-400">SINPE:</span>
+            <span className="text-white font-mono">{sale.sinpe_reference}</span>
+          </div>
+        )}
+
         <table className="w-full text-sm border-collapse">
           <thead>
             <tr className="border-b border-zinc-800">
